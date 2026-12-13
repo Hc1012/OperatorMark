@@ -6,7 +6,7 @@
 
 In one experiment, **7 of 10** modified models met the study’s accuracy limits and defeated both ownership checks. Each needed a numerical solver at prediction time. Without the solver, **none of those ten copies** met all the limits. The study leaves an important question open. How much of the useful answer came from the copied weights?
 
-[Read the paper](https://doi.org/10.5281/zenodo.23646972) · [Inspect the saved analysis](artifact/analysis) · [Reproduce it on CPU](#reproduce-the-analysis) · [Limits](#what-this-study-can-establish)
+[Read the paper](https://doi.org/10.5281/zenodo.25164504) · [Inspect the saved analysis](artifact/analysis) · [Reproduce it on CPU](#reproduce-the-analysis) · [Limits](#what-this-study-can-establish)
 
 ## Two ways to test ownership
 
@@ -31,7 +31,7 @@ Here, **useful** has a strict meaning: forward, two derivative and inverse-task 
 
 ![Owner-level ownership and utility outcomes at six retained endpoints](docs/figure1.png)
 
-*Owner-level outcomes from Figure 1 of the paper.* **P** = watermark removed, passive evidence positive; **B** = watermark removed, passive evidence nonpositive; **x** = full utility fails (x+/x− show the passive sign). **\*** marks O05: its intact final watermark was already undetected, so it cannot count as attack-induced removal. The figure's per-owner table and rendering script are in the [manuscript reproduction supplement](https://zenodo.org/records/23646972), separate from the four figures that `reproduce.py` regenerates.
+*Owner-level outcomes from Figure 1 of the paper.* **P** = watermark removed, passive evidence positive; **B** = watermark removed, passive evidence nonpositive; **x** = full utility fails (x+/x− show the passive sign). **\*** marks O05: its intact final watermark was already undetected, so it cannot count as attack-induced removal. The figure's per-owner table and rendering script are in the [manuscript reproduction supplement](https://zenodo.org/records/25164504), separate from the four figures that `reproduce.py` regenerates.
 
 ## Explore the work
 
@@ -89,6 +89,6 @@ This repository supports **saved-result reproducibility**. It does not distribut
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) or GitHub’s **Cite this repository** for the software. For the findings, use the author and version in the [published paper record](https://doi.org/10.5281/zenodo.23646972), *Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence*, v0.7, 25 October 2026.
+Use [CITATION.cff](CITATION.cff) or GitHub’s **Cite this repository** for the software. For the findings, cite [Joseph Chames (2026)](https://doi.org/10.5281/zenodo.25164504), *Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence*, v0.7.1, 13 December 2026.
 
 The paper, its LaTeX source and the paper figure shown above are **CC BY 4.0**. Project code is under the [MIT license](LICENSE); third-party dependencies retain their own licenses. See [AUTHORS.md](AUTHORS.md) for authorship and assistance.
