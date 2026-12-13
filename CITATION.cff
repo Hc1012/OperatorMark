@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper in preferred-citation when discussing these findings, and retain the software-artifact citation when using its code or saved results."
+message: "Use this citation for the software. For the findings, please cite the separate paper linked in references (doi:10.5281/zenodo.23646972)."
 type: software
 title: "OperatorMark: Ownership Evidence in Useful Copies of Neural PDE Operators"
 authors:
@@ -18,16 +18,16 @@ keywords:
   - model extraction
   - PDE
   - reproducibility
-preferred-citation:
-  type: article
-  title: "Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence"
-  authors:
-    - family-names: Chames
-      given-names: Joseph
-  year: 2026
-  month: 10
-  version: "0.7"
-  publisher:
-    name: Zenodo
-  doi: "10.5281/zenodo.23646972"
-  url: "https://doi.org/10.5281/zenodo.23646972"
+references:
+  - type: article
+    title: "Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence"
+    authors:
+      - family-names: Chames
+        given-names: Joseph
+    year: 2026
+    month: 10
+    version: "0.7"
+    publisher:
+      name: Zenodo
+    doi: "10.5281/zenodo.23646972"
+    url: "https://doi.org/10.5281/zenodo.23646972"

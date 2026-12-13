@@ -1,20 +1,25 @@
 # OperatorMark
 
-**Can a useful copy lose the evidence of where it came from?**
+**Joseph Chames** · Scientific machine learning · Model ownership · Completed study
 
-I built OperatorMark to investigate that question for neural PDE operators. The test has two parts: does an ownership signal survive an attack, and does the resulting model still do the job? Losing a watermark alone is not enough to call an attack successful.
+**Can a modified model still do its job after it loses the signals that identify its owner?**
 
-The study follows ten independently trained Fourier neural operators on a discrete Darcy-flow benchmark. It tests an **active tangent-space watermark** and a **passive tangent-distance ranking (B2)** against modified copies of those models.
+In one experiment, **7 of 10** modified models met the study’s accuracy limits and defeated both ownership checks. Each needed a numerical solver at prediction time. Without the solver, **none of those ten copies** met all the limits. The study leaves an important question open. How much of the useful answer came from the copied weights?
 
-**[Read the paper](https://doi.org/10.5281/zenodo.23646972)** · [Browse the code](artifact) · [Reproduce the analysis](#reproduce-the-analysis)
+[Read the paper](https://doi.org/10.5281/zenodo.23646972) · [Inspect the saved analysis](artifact/analysis) · [Reproduce it on CPU](#reproduce-the-analysis) · [Limits](#what-this-study-can-establish)
 
-*Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence* — Joseph Chames, v0.7, 25 October 2026.
+## Two ways to test ownership
 
-## What I found
+I trained ten Fourier neural operators on a discrete Darcy-flow problem. Each model approximates the solution to a flow equation. I then asked two different questions about copies of these models.
 
-**Seven useful copies defeated both evaluated ownership tests.** This happened after ordinary fine-tuning followed by a solver wrapper: 256 Jacobi correction iterations, using known PDE coefficients, on every forward call. The unwrapped copies all failed full utility. Whether copied weights are necessary for the wrapper's useful outputs remains unmeasured.
+- **Active watermark** — Can a test still detect a signal embedded in the original model?
+- **Passive ranking (B2)** — Do the copy’s responses to small input changes still favour the original over fixed comparison models?
 
-Other attacks separated the two signals: a model could lose its watermark while retaining positive passive evidence against the fixed comparators.
+At an early checkpoint, eight useful copies lost the watermark. The passive test still favoured the original in all eight cases. Losing one signal left a second way to recognise the model.
+
+## What changed with a solver
+
+The solver applied 256 Jacobi correction steps using the known equation coefficients on every prediction. That extra work matters when comparing the cost of the methods. The table separates this result from the earlier checkpoint and the higher-data experiments.
 
 | Procedure | What the saved results show |
 | --- | --- |
@@ -42,7 +47,9 @@ The 444 files under `artifact/` are byte-for-byte copies of the extracted **[v1.
 
 ## Reproduce the analysis
 
-You need **Python 3.12**. After installing the dependencies, reproduction runs offline on CPU from saved measurements. It trains no models and runs no PDE solvers.
+For a quick file integrity check, clone the repository, enter `OperatorMark/artifact` and run `python reproduce.py --verify-only`. This checks the frozen files without rebuilding the analysis.
+
+For the full saved-result analysis, use **Python 3.12**. After installing the dependencies, reproduction runs offline on CPU from saved measurements. It trains no models and runs no PDE solvers.
 
 **Windows — PowerShell**
 
@@ -70,7 +77,7 @@ A successful run prints:
 PASS: exact analysis match, 4 figures and 128 variant summaries.
 ```
 
-It then prints the output directory: `artifact/build/reproduced/`. For a file-integrity check without installing dependencies, run `python reproduce.py --verify-only` from `artifact/`.
+It then prints the output directory: `artifact/build/reproduced/`.
 
 ## What this study can establish
 
@@ -82,6 +89,6 @@ This repository supports **saved-result reproducibility**. It does not distribut
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff), also available through GitHub's **Cite this repository** button, to cite the paper and software artifact.
+Use [CITATION.cff](CITATION.cff) or GitHub’s **Cite this repository** for the software. For the findings, use the author and version in the [published paper record](https://doi.org/10.5281/zenodo.23646972), *Watermark Removal in Neural PDE Operators: Limits of Passive Ownership Evidence*, v0.7, 25 October 2026.
 
 The paper, its LaTeX source and the paper figure shown above are **CC BY 4.0**. Project code is under the [MIT license](LICENSE); third-party dependencies retain their own licenses. See [AUTHORS.md](AUTHORS.md) for authorship and assistance.
