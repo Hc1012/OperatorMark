@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Use this citation for the software. For the findings, please cite the separate paper linked in references (doi:10.5281/zenodo.23646972)."
+message: "Use this citation for the software. For the findings, please cite the separate paper linked in references (doi:10.5281/zenodo.25164504)."
 type: software
 title: "OperatorMark: Ownership Evidence in Useful Copies of Neural PDE Operators"
 authors:
@@ -25,9 +25,9 @@ references:
       - family-names: Chames
         given-names: Joseph
     year: 2026
-    month: 10
-    version: "0.7"
+    month: 12
+    version: "0.7.1"
     publisher:
       name: Zenodo
-    doi: "10.5281/zenodo.23646972"
-    url: "https://doi.org/10.5281/zenodo.23646972"
+    doi: "10.5281/zenodo.25164504"
+    url: "https://doi.org/10.5281/zenodo.25164504"
