@@ -6,7 +6,7 @@
 
 In one experiment, **7 of 10** modified models met the study’s accuracy limits and defeated both ownership checks. Each needed a numerical solver at prediction time. Without the solver, **none of those ten copies** met all the limits. The study leaves an important question open. How much of the useful answer came from the copied weights?
 
-[Read the paper](https://doi.org/10.5281/zenodo.25164504) · [Inspect the saved analysis](artifact/analysis) · [Reproduce it on CPU](#reproduce-the-analysis) · [Limits](#what-this-study-can-establish)
+[Compare all ten owners](OWNER_RESULTS.md) · [Read the paper](https://doi.org/10.5281/zenodo.25164504) · [Inspect the saved analysis](artifact/analysis) · [Reproduce it on CPU](#reproduce-the-analysis) · [Limits](#what-this-study-can-establish)
 
 ## Two ways to test ownership
 
